@@ -92,7 +92,7 @@ export default function Reviews() {
                   <div className="mt-6 flex items-center gap-3">
                     <div className="relative h-10 w-10 overflow-hidden rounded-full border border-(--border)">
                       <Image
-                        src={review.image || "/images/mm.png"}
+                        src={review.image || "/images/m.jpg"}
                         alt={`${review.name} photo`}
                         fill
                         className="object-cover"
