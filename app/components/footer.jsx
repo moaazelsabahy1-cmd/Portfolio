@@ -22,7 +22,6 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          <p className="text-sm text-(--muted)">{t("rights", { year })}</p>
           <div className="flex gap-6 text-lg font-semibold text-(--muted)">
             {social.map((x) => (
               <motion.a
@@ -38,7 +37,7 @@ export default function Footer() {
             ))}
           </div>
         </motion.div>
-        <p className="mt-6 text-center text-xs text-(--muted)">
+        <p className="mt-6 text-right text-xs text-(--muted)">
           {t("designedBy", { year })}
         </p>
       </div>
