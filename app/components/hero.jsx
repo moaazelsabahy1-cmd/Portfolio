@@ -174,7 +174,7 @@ export default function Hero() {
           style={{ rotateX, rotateY, transformPerspective: 800 }}
         >
           <Image
-            src="/images/m.jpg"
+            src="/images/mm.png"
             alt="Portrait"
             width={420}
             height={420}
