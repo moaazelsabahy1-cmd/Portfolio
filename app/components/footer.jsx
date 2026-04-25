@@ -38,6 +38,9 @@ export default function Footer() {
             ))}
           </div>
         </motion.div>
+        <p className="mt-6 text-center text-xs text-(--muted)">
+          {t("designedBy", { year })}
+        </p>
       </div>
     </footer>
   );

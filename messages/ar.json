@@ -9,7 +9,7 @@
     "projects": "المشاريع",
     "contact": "تواصل",
     "cta": "ابدأ مشروعك",
-    "logo": "MOAAZ",
+    "logo": "MOAAZ ELSABAHY",
     "menu": "القائمة"
   },
   "Hero": {
@@ -127,6 +127,7 @@
   },
   "Footer": {
     "rights": "© {year} — جميع الحقوق محفوظة",
+    "designedBy": "© {year} Designed and Developed by MOAAZ ELSABAHY",
     "github": "GitHub",
     "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
