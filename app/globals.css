@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+/* Default = dark (cool) until ThemeProvider hydrates */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #07080d;
+  --bg-elevated: #0f1118;
+  --text: #e8eaef;
+  --muted: #8b92a5;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --border: rgba(255, 255, 255, 0.1);
+  --hero-glow: #22d3ee;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.light {
+  --bg: #f4f6fb;
+  --bg-elevated: #ffffff;
+  --text: #0f1419;
+  --muted: #5c6578;
+  --accent: #0891b2;
+  --accent-2: #7c3aed;
+  --border: rgba(15, 20, 25, 0.12);
+  --hero-glow: #0891b2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --bg: #07080d;
+  --bg-elevated: #0f1118;
+  --text: #e8eaef;
+  --muted: #8b92a5;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --border: rgba(255, 255, 255, 0.1);
+  --hero-glow: #22d3ee;
+}
+
+/* Night = warm dark (reduced blue, amber tones) */
+.night {
+  --bg: #0c0a08;
+  --bg-elevated: #17130f;
+  --text: #f5ebe0;
+  --muted: #a89b8c;
+  --accent: #f59e0b;
+  --accent-2: #ea580c;
+  --border: rgba(245, 235, 224, 0.12);
+  --hero-glow: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 40%, transparent);
+  color: var(--bg);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--text) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--text) 8%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 70%);
+}
+
+.light .bg-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--text) 4%, transparent) 1px, transparent 1px);
 }

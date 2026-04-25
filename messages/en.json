@@ -1,0 +1,184 @@
+{
+  "Metadata": {
+    "title": "Portfolio | Creative Developer",
+    "description": "Modern web experiences with motion, performance, and craft."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact",
+    "cta": "Start a project",
+    "logo": "MOAAZ",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "badge": "Available for new work",
+    "titleBefore": "I design and build",
+    "typingWords": ["web experiences", "modern interfaces", "digital products"],
+    "titleHighlight": "web experiences",
+    "titleAfter": "that feel smooth and fast",
+    "subtitle": "Front-end developer with Next.js and intentional motion — from idea to launch with performance and polish that impresses visitors.",
+    "ctaPrimary": "Get in touch",
+    "ctaSecondary": "View work",
+    "stat1Label": "Years experience",
+    "stat2Label": "Projects shipped",
+    "stat3Label": "Client satisfaction",
+    "imageAlt": "Portrait"
+  },
+  "About": {
+    "title": "About",
+    "intro": "I turn ideas into fast, beautiful interfaces — with strong focus on motion, detail, and accessibility.",
+    "approachTitle": "Approach",
+    "approachBody": "I start from users and goals, then shape a clear flow and ship reusable components with real-device testing.",
+    "skillsTitle": "Stack",
+    "skills": [
+      "React / Next.js",
+      "TypeScript",
+      "Framer Motion",
+      "Tailwind CSS",
+      "Web performance"
+    ]
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "Sample work — swap in your real case studies and links.",
+    "detailCta": "Details →",
+    "items": [
+      {
+        "title": "Menu Restaurent",
+        "desc": "Restaurant menu experience with smooth browsing and ordering flow.",
+        "tags": ["Next.js", "Stripe"],
+        "image": "/images/Screenshot 2026-04-08 205132.png",
+        "link": "https://tomato-olive-six.vercel.app"
+      },
+      {
+        "title": "Personal Trainer",
+        "desc": "Fitness coaching landing page with plans and progress highlights.",
+        "tags": ["React", "Charts"],
+        "image": "/images/Screenshot 2026-04-08 205246.png",
+        "link": "https://k-fit-fawn.vercel.app/en"
+      },
+      {
+        "title": "Real Estate",
+        "desc": "Property listing app with clean cards and easy location discovery.",
+        "tags": ["PWA", "Motion"],
+        "image": "/images/Screenshot 2026-04-08 205212.png",
+        "link": "https://realestate-three-opal-81.vercel.app"
+      }
+    ]
+  },
+  "Reviews": {
+    "title": "Client reviews",
+    "subtitle": "Feedback from a selection of recent collaborations.",
+    "items": [
+      {
+        "name": "Sara Ahmed",
+        "role": "Product Manager",
+        "text": "Great experience from scope to launch. Communication was smooth and delivery exceeded expectations.",
+        "image": "/images/womennn.png"
+      },
+      {
+        "name": "Omar Khaled",
+        "role": "Startup Founder",
+        "text": "The interface is fast and accessible. It's been a huge win for our conversion metrics.",
+        "image": "/images/omar.png"
+      },
+      {
+        "name": "Nora Adel",
+        "role": "Marketing Lead",
+        "text": "A polished product with clean animations and great mobile performance.",
+        "image": "/images/women.png"
+      },
+      {
+        "name": "Amina Youssef",
+        "role": "UX Designer",
+        "text": "The user journey is incredibly intuitive now. I get compliments from clients daily.",
+        "image": "/images/women.png"
+      },
+      {
+        "name": "Tamer Fathy",
+        "role": "CTO",
+        "text": "We shipped much faster than expected and with zero accessibility issues.",
+        "image": "/images/mm.png"
+      },
+      {
+        "name": "Lina Samir",
+        "role": "Freelance Copywriter",
+        "text": "The content now feels punchy and the design frames it perfectly.",
+        "image": "/images/womennn.png"
+      },
+      {
+        "name": "Mahmoud Hassan",
+        "role": "Project Lead",
+        "text": "Excellent collaboration rhythm, quick iterations, and smooth hand-offs.",
+        "image": "/images/omar.png"
+      }
+    ]
+  },
+  "Contact": {
+    "title": "Contact",
+    "subtitle": "Send a message and I’ll get back to you soon.",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "placeholderEmail": "you@example.com",
+    "placeholderMessage": "Tell me about your idea or project…",
+    "submit": "Send"
+  },
+  "Footer": {
+    "rights": "© {year} — All rights reserved",
+    "github": "GitHub",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "footerName": "MOZA",
+    "footerDescription": "UI/UX Developer focused on clean, accessible, and high-performance web experiences."
+  },
+  "Services": {
+    "title": "My Services",
+    "subtitle": "What I can bring to your project",
+    "items": [
+      {
+        "title": "Web Development",
+        "desc": "Modern websites using React, Next.js, and scalable UI systems."
+      },
+      {
+        "title": "Performance",
+        "desc": "Speed, SEO, and smooth UX optimization for real-world apps."
+      },
+      {
+        "title": "UI / UX Design",
+        "desc": "Clean, engaging interfaces with strong visual hierarchy."
+      },
+      {
+        "title": "Responsive / RTL",
+        "desc": "Perfect across devices with full Arabic & RTL support."
+      },
+      {
+        "title": "Architecture",
+        "desc": "Clean component structure for scalability and maintainability."
+      },
+      {
+        "title": "Animations",
+        "desc": "Micro-interactions and motion for premium experience."
+      },
+      {
+        "title": "Fast Prototyping",
+        "desc": "Turning ideas into working UI quickly."
+      },
+      {
+        "title": "Luxury UI",
+        "desc": "High-end visuals with attention to detail."
+      }
+    ]
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "night": "Night",
+    "label": "Theme"
+  },
+  "locale": {
+    "switchToEn": "English",
+    "switchToAr": "العربية"
+  }
+}
