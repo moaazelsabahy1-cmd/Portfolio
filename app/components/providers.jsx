@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { ThemeProvider } from "@teispace/next-themes";
+import { ThemeProvider } from "next-themes";
 import { NextIntlClientProvider } from "next-intl";
 
 export function Providers({ children, locale, messages }) {
