@@ -28,7 +28,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 px-4 py-24 sm:px-8 lg:px-12"
+      className="relative section-spacing scroll-mt-24 px-4 sm:px-8 lg:px-12"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-(--border) to-transparent" />
 

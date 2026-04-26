@@ -20,7 +20,7 @@ export default function Projects() {
   const [active, setActive] = useState(null);
 
   return (
-    <section id="projects" className="scroll-mt-24 px-4 py-24 sm:px-8 lg:px-12">
+    <section id="projects" className="section-spacing scroll-mt-24 px-4 sm:px-8 lg:px-12">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

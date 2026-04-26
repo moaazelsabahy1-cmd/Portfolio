@@ -38,7 +38,7 @@ export default function Reviews() {
     .reverse();
 
   return (
-    <section id="reviews" className="scroll-mt-24 px-4 py-24 sm:px-8 lg:px-12">
+    <section id="reviews" className="section-spacing scroll-mt-24 px-4 sm:px-8 lg:px-12">
       <motion.div
         className="mx-auto max-w-6xl"
         variants={container}

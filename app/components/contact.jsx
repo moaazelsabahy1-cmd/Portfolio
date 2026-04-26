@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 px-4 py-24 sm:px-8 lg:px-12">
+    <section id="contact" className="section-spacing scroll-mt-24 px-4 sm:px-8 lg:px-12">
       <motion.div
         className="mx-auto max-w-xl"
         initial={{ opacity: 0, y: 24 }}
