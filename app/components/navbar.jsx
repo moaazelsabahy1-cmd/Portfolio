@@ -26,7 +26,7 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8"
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-(--border) bg-(--bg-elevated)/75 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl sm:px-5">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
+        <Link href="/" className="text-sm font-semibold tracking-tight whitespace-nowrap sm:text-lg">
           <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <span className="bg-linear-to-l from-(--accent) to-(--accent-2) bg-clip-text text-transparent">
               {t("logo")}

@@ -186,19 +186,19 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start lg:pt-[72px]"
+            className="mt-10 flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:pt-[72px]"
           >
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-(--accent) to-(--accent-2) px-9 py-3.5 text-base font-semibold text-white shadow-lg shadow-(--accent)/30 transition-transform duration-300 hover:-translate-y-0.5"
             >
-              Explore My Work <ArrowDown size={16} />
+              {t("ctaSecondary")} <ArrowDown size={16} />
             </a>
             <a
               href="#contact"
               className="inline-flex items-center rounded-2xl border border-(--border) bg-(--bg-elevated)/70 px-9 py-3.5 text-base font-semibold text-(--text) transition-colors duration-300 hover:bg-(--bg-elevated)"
             >
-              Get in Touch
+              {t("ctaPrimary")}
             </a>
           </motion.div>
 

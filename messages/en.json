@@ -20,7 +20,7 @@
     "titleAfter": "that feel smooth and fast",
     "subtitle": "Front-end developer with Next.js and intentional motion — from idea to launch with performance and polish that impresses visitors.",
     "ctaPrimary": "Get in touch",
-    "ctaSecondary": "View work",
+    "ctaSecondary": "Explore my work",
     "stat1Label": "Years experience",
     "stat2Label": "Projects shipped",
     "stat3Label": "Client satisfaction",
@@ -43,7 +43,7 @@
   "Projects": {
     "title": "Projects",
     "subtitle": "Sample work — swap in your real case studies and links.",
-    "detailCta": "Details →",
+    "detailCta": "Details",
     "items": [
       {
         "title": "Menu Restaurent",
@@ -123,7 +123,8 @@
     "messageLabel": "Message",
     "placeholderEmail": "you@example.com",
     "placeholderMessage": "Tell me about your idea or project…",
-    "submit": "Send"
+    "submit": "Send",
+    "submitSent": "Gmail opened successfully"
   },
   "Footer": {
     "rights": "© {year} — All rights reserved",

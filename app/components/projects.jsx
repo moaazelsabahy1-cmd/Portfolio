@@ -150,6 +150,17 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
+
+              {active.link ? (
+                <Link
+                  href={active.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-6 inline-flex items-center rounded-full border border-(--border) bg-(--bg) px-4 py-2 text-sm font-medium text-(--accent) hover:bg-(--bg)"
+                >
+                  {t("detailCta")}
+                </Link>
+              ) : null}
             </motion.div>
           </motion.div>
         )}

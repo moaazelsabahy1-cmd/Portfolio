@@ -20,7 +20,7 @@
     "titleAfter": "سلسة وسريعة",
     "subtitle": "مطوّر واجهات بـ Next.js وحركة مدروسة — من الفكرة إلى الإطلاق مع أداء وتفاصيل تُبهِر زوارك.",
     "ctaPrimary": "تواصل معي",
-    "ctaSecondary": "شاهد الأعمال",
+    "ctaSecondary": "استكشف أعمالي",
     "stat1Label": "سنوات الخبرة",
     "stat2Label": "مشاريع مُسلَّمة",
     "stat3Label": "رضا العملاء",
@@ -43,7 +43,7 @@
   "Projects": {
     "title": "المشاريع",
     "subtitle": "نماذج من أعمالي — يمكن استبدالها بروابطك الحقيقية.",
-    "detailCta": "التفاصيل ←",
+    "detailCta": "التفاصيل",
     "items": [
       {
         "title": "Menu Restaurent",
@@ -123,7 +123,8 @@
     "messageLabel": "الرسالة",
     "placeholderEmail": "you@example.com",
     "placeholderMessage": "صف فكرتك أو مشروعك...",
-    "submit": "إرسال"
+    "submit": "إرسال",
+    "submitSent": "تم فتح Gmail بنجاح"
   },
   "Footer": {
     "rights": "© {year} — جميع الحقوق محفوظة",

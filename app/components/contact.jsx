@@ -2,13 +2,24 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SectionTitle from "./section-title";
 
 export default function Contact() {
   const t = useTranslations("Contact");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [isSent, setIsSent] = useState(false);
+
+  useEffect(() => {
+    if (!isSent) return undefined;
+
+    const timeoutId = setTimeout(() => {
+      setIsSent(false);
+    }, 2500);
+
+    return () => clearTimeout(timeoutId);
+  }, [isSent]);
 
   const gmailAddress = "moaazelsabahy1@gmail.com";
 
@@ -20,6 +31,7 @@ export default function Contact() {
     const composeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${gmailAddress}&su=${subject}&body=${body}`;
 
     window.open(composeUrl, "_blank", "noopener,noreferrer");
+    setIsSent(true);
   };
 
   return (
@@ -75,11 +87,15 @@ export default function Contact() {
           </div>
           <motion.button
             type="submit"
-            className="w-full rounded-xl bg-gradient-to-l from-[var(--accent)] to-cyan-600 py-3.5 text-sm font-medium text-white shadow-lg shadow-cyan-500/20"
+            className={`w-full rounded-xl py-3.5 text-sm font-medium text-white shadow-lg transition-colors ${
+              isSent
+                ? "bg-linear-to-l from-emerald-500 to-green-600 shadow-emerald-500/30"
+                : "bg-gradient-to-l from-[var(--accent)] to-cyan-600 shadow-cyan-500/20"
+            }`}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            {t("submit")}
+            {isSent ? t("submitSent") : t("submit")}
           </motion.button>
         </motion.form>
       </motion.div>
