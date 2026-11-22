@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
 export default function Navbar() {
@@ -12,10 +11,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#", key: "home" },
-    { href: "#about", key: "about" },
-    { href: "#projects", key: "projects" },
-    { href: "#contact", key: "contact" },
+    { href: "/", key: "home" },
+    { href: "/#about", key: "about" },
+    { href: "/#projects", key: "projects" },
+    { href: "/#contact", key: "contact" },
   ];
 
   return (
@@ -26,9 +25,9 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8"
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-(--border) bg-(--bg-elevated)/75 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl sm:px-5">
-        <Link href="/" className="text-sm font-semibold tracking-tight whitespace-nowrap sm:text-lg">
+        <Link href="/" aria-label={t("logo")} className="whitespace-nowrap">
           <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <span className="bg-linear-to-l from-(--accent) to-(--accent-2) bg-clip-text text-transparent">
+            <span className="navbar-signature">
               {t("logo")}
             </span>
           </motion.span>
@@ -53,7 +52,6 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <LocaleSwitcher />
           <motion.a
             href="#contact"
             className="rounded-full bg-linear-to-l from-(--accent) to-cyan-600 px-5 py-2 text-sm font-medium text-white shadow-md shadow-cyan-500/20"
@@ -66,7 +64,6 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
-          <LocaleSwitcher />
           <button
             type="button"
             className="flex flex-col gap-1.5 p-2"

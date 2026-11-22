@@ -7,6 +7,7 @@ import Reviews from "../components/reviews";
 import Contact from "../components/contact";
 import Footer from "../components/footer";
 import Services from "../components/services";
+import CinematicIntro from "../components/cinematic-intro";
 
 export default async function Home({ params }) {
   const { locale } = await params;
@@ -14,6 +15,7 @@ export default async function Home({ params }) {
 
   return (
     <>
+      <CinematicIntro />
       <Navbar />
       <Hero />
       <About />

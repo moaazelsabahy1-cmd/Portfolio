@@ -9,7 +9,7 @@
     "projects": "Projects",
     "contact": "Contact",
     "cta": "Start a project",
-    "logo": "MOAAZ-ELSABAHY",
+    "logo": "Moaaz Elsabahy",
     "menu": "Menu"
   },
   "Hero": {
@@ -41,10 +41,26 @@
     ]
   },
   "Projects": {
+    "kicker": "Selected work",
     "title": "Projects",
-    "subtitle": "Sample work — swap in your real case studies and links.",
+    "subtitle": "A closer look at interfaces built with clarity, speed, and motion.",
+    "selectedWork": "Selected work",
+    "liveDemo": "View live demo",
+    "close": "Close project presentation",
+    "featuredProject": "Featured Project",
+    "moreWork": "More selected work",
+    "archiveTitle": "More projects",
+    "moreProjectsTitle": "Explore my projects",
+    "technologies": "Technologies",
     "detailCta": "Details",
     "items": [
+      {
+        "title": "BIMBO — E-commerce Store",
+        "desc": "A premium tech essentials store for headphones, wearables, and gaming gear, with focused product discovery and a smooth shopping experience.",
+        "tags": ["Next.js", "E-commerce"],
+        "image": "/images/bimbo-store.png",
+        "link": "https://commerce-roan-three.vercel.app/"
+      },
       {
         "title": "Menu Restaurent",
         "desc": "Restaurant menu experience with smooth browsing and ordering flow.",
@@ -53,11 +69,11 @@
         "link": "https://tomato-olive-six.vercel.app"
       },
       {
-        "title": "Personal Trainer",
-        "desc": "Fitness coaching landing page with plans and progress highlights.",
-        "tags": ["React", "Charts"],
-        "image": "/images/Screenshot 2026-04-08 205246.png",
-        "link": "https://k-fit-fawn.vercel.app/en"
+        "title": "Solvio — Customer Support Platform",
+        "desc": "An all-in-one customer support workspace for tickets, live chat, knowledge, AI assistance, meetings, and analytics.",
+        "tags": ["SaaS", "AI Support"],
+        "image": "/images/solvio-support.png",
+        "link": "https://support-beta-ten.vercel.app/"
       },
       {
         "title": "Real Estate",
@@ -65,6 +81,13 @@
         "tags": ["PWA", "Motion"],
         "image": "/images/Screenshot 2026-04-08 205212.png",
         "link": "https://realestate-three-opal-81.vercel.app"
+      },
+      {
+        "title": "K-Fit — Fitness Coaching",
+        "desc": "A bold fitness coaching website featuring training programs, services, and membership pricing.",
+        "tags": ["Fitness", "Coaching"],
+        "image": "/images/kfit-lilac.png",
+        "link": "https://k-fit-lilac.vercel.app/"
       }
     ]
   },
@@ -95,24 +118,6 @@
         "role": "UX Designer",
         "text": "The user journey is incredibly intuitive now. I get compliments from clients daily.",
         "image": "/images/women.png"
-      },
-      {
-        "name": "Tamer Fathy",
-        "role": "CTO",
-        "text": "We shipped much faster than expected and with zero accessibility issues.",
-        "image": "/images/m.jpg"
-      },
-      {
-        "name": "Lina Samir",
-        "role": "Freelance Copywriter",
-        "text": "The content now feels punchy and the design frames it perfectly.",
-        "image": "/images/womennn.png"
-      },
-      {
-        "name": "Mahmoud Hassan",
-        "role": "Project Lead",
-        "text": "Excellent collaboration rhythm, quick iterations, and smooth hand-offs.",
-        "image": "/images/omar.png"
       }
     ]
   },
@@ -132,12 +137,13 @@
     "github": "GitHub",
     "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn",
-    "footerName": "MOZA",
-    "footerDescription": "UI/UX Developer focused on clean, accessible, and high-performance web experiences."
+    "footerName": "Moaaz Elsabahy",
+    "footerDescription": "Frontend Developer focused on clean, accessible, and high-performance web experiences."
   },
   "Services": {
     "title": "My Services",
     "subtitle": "What I can bring to your project",
+    "viewService": "View service",
     "items": [
       {
         "title": "Web Development",
@@ -152,8 +158,8 @@
         "desc": "Clean, engaging interfaces with strong visual hierarchy."
       },
       {
-        "title": "Responsive / RTL",
-        "desc": "Perfect across devices with full Arabic & RTL support."
+        "title": "Responsive Design",
+        "desc": "Responsive experiences that work smoothly across devices."
       },
       {
         "title": "Architecture",
@@ -178,9 +184,5 @@
     "dark": "Dark",
     "night": "Night",
     "label": "Theme"
-  },
-  "locale": {
-    "switchToEn": "English",
-    "switchToAr": "العربية"
   }
 }

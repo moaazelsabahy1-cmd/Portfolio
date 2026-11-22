@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, Link } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const floatTransition = {
@@ -34,11 +34,55 @@ const fadeUp = {
 
 export default function Hero() {
   const t = useTranslations("Hero");
-  const words = t.raw("typingWords");
-
+  const typingWords = t.raw("typingWords");
+  const typingWordsKey = typingWords.join("\0");
+  const [typedWord, setTypedWord] = useState(() => typingWords[0]?.slice(0, 1) ?? "");
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
+
+  useEffect(() => {
+    const words = typingWordsKey.split("\0");
+    if (!words.length || !words[0]) return undefined;
+
+    let wordIndex = 0;
+    let characterIndex = 1;
+    let deleting = false;
+    let timer;
+
+    const tick = () => {
+      const word = words[wordIndex];
+
+      if (!deleting) {
+        characterIndex += 1;
+        setTypedWord(word.slice(0, characterIndex));
+
+        if (characterIndex >= word.length) {
+          deleting = true;
+          timer = window.setTimeout(tick, 1400);
+          return;
+        }
+
+        timer = window.setTimeout(tick, 85);
+        return;
+      }
+
+      characterIndex -= 1;
+      setTypedWord(word.slice(0, characterIndex));
+
+      if (characterIndex <= 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        timer = window.setTimeout(tick, 320);
+        return;
+      }
+
+      timer = window.setTimeout(tick, 45);
+    };
+
+    timer = window.setTimeout(tick, 120);
+    return () => window.clearTimeout(timer);
+  }, [typingWordsKey]);
 
   // 3D Tilt
   const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), {
@@ -66,36 +110,9 @@ export default function Hero() {
     my.set(0);
   }
 
-  // 🔥 Typing Effect
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentWord = words[index];
-    let speed = isDeleting ? 50 : 100;
-
-    const timeout = setTimeout(() => {
-      setText((prev) =>
-        isDeleting
-          ? currentWord.substring(0, prev.length - 1)
-          : currentWord.substring(0, prev.length + 1)
-      );
-
-      if (!isDeleting && text === currentWord) {
-        setTimeout(() => setIsDeleting(true), 1200);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % words.length);
-      }
-    }, speed);
-
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, index]);
-
   const stats = [
-    { label: t("stat1Label"), value: "1+" },
-    { label: t("stat2Label"), value: "3+" },
+    { label: t("stat1Label"), value: "2+" },
+    { label: t("stat2Label"), value: "8+" },
     { label: t("stat3Label"), value: "100%" },
   ];
 
@@ -119,9 +136,9 @@ export default function Hero() {
   ];
 
   return (
-    <section className="relative isolate flex min-h-screen items-center overflow-hidden px-4 pb-24 pt-28 sm:px-8 lg:px-12 lg:pb-32 lg:pt-32">
+    <section data-cinematic-hero data-reveal className="hero-section relative isolate flex min-h-screen items-center overflow-hidden px-4 pb-24 pt-28 sm:px-8 lg:px-12 lg:pb-32 lg:pt-32">
       {/* Background Grid */}
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div data-cinematic-hero-background className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
 
       {/* Glow Effect */}
       <motion.div
@@ -134,10 +151,11 @@ export default function Hero() {
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div className="hero-content relative mx-auto flex max-w-6xl flex-col items-center gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         {/* LEFT */}
         <motion.div
-          className="max-w-xl text-center lg:text-start"
+          data-cinematic-hero-copy
+          className="hero-copy max-w-xl text-center lg:text-start"
           variants={stagger}
           initial="hidden"
           animate="visible"
@@ -154,27 +172,29 @@ export default function Hero() {
             {t("badge")}
           </motion.p>
 
-          {/* 🔥 TITLE WITH TYPING */}
+          {/* TITLE */}
           <motion.h1
             variants={fadeUp}
+            data-cinematic-hero-heading
             className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
           >
             {t("titleBefore")}{" "}
-            <span className="text-(--accent)">
-              {text}
-              <span className="animate-pulse">|</span>
-            </span>
+            <span className="sr-only">{t("titleHighlight")}</span>
+            <span aria-hidden="true" className="inline-flex min-w-[17ch] items-baseline text-(--accent)">
+              {typedWord}<span className="ml-1 inline-block h-[0.9em] w-px animate-pulse bg-(--accent)" />
+            </span>{" "}
+            {t("titleAfter")}
           </motion.h1>
 
           {/* Subtitle */}
-          <motion.p variants={fadeUp} className="mt-6 text-lg text-(--muted)">
+          <motion.p variants={fadeUp} className="mt-4 text-lg text-(--muted) sm:mt-6">
             {t("subtitle")}
           </motion.p>
 
           {/* Stats */}
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex items-center justify-center gap-6 lg:justify-start"
+            className="mt-6 flex items-center justify-center gap-6 sm:mt-10 lg:justify-start"
           >
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
@@ -186,7 +206,8 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:pt-[72px]"
+            data-cinematic-hero-actions
+            className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:mt-8 sm:gap-6 lg:justify-start lg:pt-[40px]"
           >
             <a
               href="#projects"
@@ -204,7 +225,8 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-12 flex flex-col items-center gap-4 lg:mt-10 lg:flex-row lg:items-center lg:gap-3"
+            data-cinematic-hero-socials
+            className="mt-7 flex flex-col items-center gap-4 sm:mt-12 lg:mt-10 lg:flex-row lg:items-center lg:gap-3"
           >
             <div className="flex items-center justify-center gap-4 lg:justify-start">
               {socials.map(({ href, label, icon: Icon, external }) =>
@@ -291,15 +313,18 @@ export default function Hero() {
           ref={ref}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="group relative max-w-md rounded-3xl border border-(--border) bg-(--bg-elevated) p-4 transition-all duration-300 sm:p-6"
+          data-cinematic-hero-media
+          className="hero-media group relative max-w-md rounded-3xl border border-(--border) bg-(--bg-elevated) p-4 transition-all duration-300 sm:p-6"
           style={{ rotateX, rotateY, transformPerspective: 800 }}
         >
           <Image
-            src="/images/m.jpg"
-            alt="Portrait"
+            src="/images/hero-profile.jpg"
+            alt={t("imageAlt")}
             width={420}
-            height={420}
-            className="rounded-2xl"
+            height={560}
+            priority
+            sizes="(max-width: 1024px) 80vw, 420px"
+            className="aspect-[3/4] rounded-2xl object-cover"
           />
 
           <motion.div

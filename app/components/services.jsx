@@ -1,178 +1,95 @@
 "use client";
 
-import {
-  Code2,
-  Gauge,
-  Palette,
-  Smartphone,
-  Layout,
-  Activity,
-  Zap,
-  Monitor,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Activity, Code2, Gauge, Layout, Monitor, Palette, Smartphone, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import SectionTitle from "./section-title";
 
-const serviceIcons = [
-  Code2,
-  Gauge,
-  Palette,
-  Smartphone,
-  Layout,
-  Activity,
-  Zap,
-  Monitor,
-];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.12,
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
-};
+const serviceIcons = [Code2, Gauge, Palette, Smartphone, Layout, Activity, Zap, Monitor];
 
 export default function ServicesSection() {
   const t = useTranslations("Services");
   const services = t.raw("items");
+  const rowsRef = useRef(null);
+  const tweensRef = useRef([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const visibleCount = 2;
+  const activeService = services[activeIndex];
 
-  const prev = () =>
-    setActiveIndex((x) => (x - 1 + services.length) % services.length);
-  const next = () => setActiveIndex((x) => (x + 1) % services.length);
+  useLayoutEffect(() => {
+    const context = gsap.context(() => {
+      tweensRef.current = gsap.utils.toArray("[data-service-row]").map((row, index) => {
+        const distance = row.scrollWidth / 3;
+        return gsap.fromTo(
+          row,
+          { x: index === 0 ? 0 : -distance },
+          {
+            x: index === 0 ? -distance : 0,
+            duration: index === 0 ? 24 : 28,
+            ease: "none",
+            repeat: -1,
+          },
+        );
+      });
+    }, rowsRef);
 
-  const mobileItems = Array.from({ length: visibleCount }).map((_, idx) => {
-    const item = services[(activeIndex + idx) % services.length];
-    const icon = serviceIcons[(activeIndex + idx) % serviceIcons.length];
-    return { ...item, icon, idx };
-  });
+    return () => {
+      tweensRef.current.forEach((tween) => tween.kill());
+      context.revert();
+    };
+  }, [services.length]);
+
+  const pauseRows = () => tweensRef.current.forEach((tween) => tween.pause());
+  const resumeRows = () => tweensRef.current.forEach((tween) => tween.resume());
+  const movingRows = [services, [...services].reverse()];
 
   return (
-    <section className="relative section-spacing px-4 sm:px-8 lg:px-12">
-      {/* Glow Background */}
-      <div className="pointer-events-none absolute inset-0 opacity-40 bg-grid" />
+    <section data-reveal className="relative section-spacing overflow-hidden px-4 sm:px-8 lg:px-12">
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Title */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
+        <div data-scroll-fade className="mb-14 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             <SectionTitle title={t("title")} />
           </h2>
-          <p className="mt-4 text-(--muted)">
-            {t("subtitle")}
-          </p>
+          <p className="mt-4 text-(--muted)">{t("subtitle")}</p>
         </div>
 
-        {/* Mobile carousel */}
-        <div className="lg:hidden">
-          <div className="relative">
-            <button
-              onClick={prev}
-              className="absolute -left-4 top-1/2 z-20 -translate-y-1/2 rounded-full border border-(--border) bg-(--bg) p-2 text-(--accent) shadow-lg"
-              aria-label="Previous services"
-            >
-              ‹
-            </button>
+        <div ref={rowsRef} onMouseEnter={pauseRows} onMouseLeave={resumeRows} className="space-y-5">
+          {movingRows.map((row, rowIndex) => (
+            <div key={rowIndex} className="overflow-hidden py-2">
+              <div data-service-row className="flex w-max gap-5 will-change-transform">
+                {[...row, ...row, ...row].map((service, index) => {
+                  const serviceIndex = services.findIndex((item) => item.title === service.title);
+                  const Icon = serviceIcons[serviceIndex % serviceIcons.length];
 
-            <div className="overflow-hidden">
-              <motion.div
-                className="flex gap-4"
-                key={activeIndex}
-                initial={{ opacity: 0.4, x: 12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                {mobileItems.map((s, i) => {
-                  const Icon = s.icon;
                   return (
-                    <motion.article
-                      key={`${s.title}-${s.idx}`}
-                      custom={i}
-                      initial="hidden"
-                      animate="visible"
-                      variants={fadeUp}
-                      className="group relative min-h-52 flex-1 rounded-2xl border border-(--border) bg-(--bg-elevated)/60 p-5 backdrop-blur-md"
+                    <button
+                      key={`${service.title}-${rowIndex}-${index}`}
+                      type="button"
+                      onClick={() => setActiveIndex(serviceIndex)}
+                      className={`group relative flex min-h-44 w-64 shrink-0 flex-col rounded-3xl border p-6 text-start transition-all duration-300 hover:-translate-y-2 hover:border-(--accent)/70 hover:shadow-[0_0_32px_color-mix(in_srgb,var(--accent)_18%,transparent)] ${
+                        serviceIndex === activeIndex
+                          ? "border-(--accent)/60 bg-(--accent)/10"
+                          : "border-(--border) bg-(--bg-elevated)/90"
+                      }`}
                     >
-                      <div
-                        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition duration-500 group-hover:opacity-100"
-                        style={{
-                          background:
-                            "radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%)",
-                        }}
-                      />
-                      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-(--accent)/10">
-                        <Icon className="h-5 w-5 text-(--accent)" />
-                      </div>
-                      <h3 className="mb-2 text-base font-semibold">{s.title}</h3>
-                      <p className="text-xs text-(--muted)">{s.desc}</p>
-                    </motion.article>
+                      <span className="mb-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-(--accent)/10 text-(--accent) transition-transform duration-300 group-hover:rotate-6">
+                        <Icon size={21} />
+                      </span>
+                      <span className="text-lg font-semibold">{service.title}</span>
+                      <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-(--muted)">{service.desc}</span>
+                    </button>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
-
-            <button
-              onClick={next}
-              className="absolute -right-4 top-1/2 z-20 -translate-y-1/2 rounded-full border border-(--border) bg-(--bg) p-2 text-(--accent) shadow-lg"
-              aria-label="Next services"
-            >
-              ›
-            </button>
-          </div>
-
-          <div className="mt-5 flex items-center justify-center gap-2">
-            {services.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setActiveIndex(idx)}
-                className={`h-2 w-2 rounded-full ${
-                  idx === activeIndex ? "bg-(--accent)" : "bg-(--border)"
-                }`}
-                aria-label={`Go to service ${idx + 1}`}
-              />
-            ))}
-          </div>
+          ))}
         </div>
 
-        {/* Desktop grid */}
-        <div className="hidden gap-6 lg:grid lg:grid-cols-4">
-          {services.slice(0, serviceIcons.length).map((s, i) => {
-            const Icon = serviceIcons[i];
-            return (
-              <motion.div
-                key={s.title}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={fadeUp}
-                className="group relative rounded-2xl border border-(--border) bg-(--bg-elevated)/60 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-(--accent)/40"
-              >
-                <div
-                  className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition duration-500 group-hover:opacity-100"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%)",
-                  }}
-                />
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-(--accent)/10">
-                  <Icon className="h-6 w-6 text-(--accent)" />
-                </div>
-                <h3 className="mb-2 text-lg font-semibold group-hover:text-(--accent) transition">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-(--muted)">{s.desc}</p>
-              </motion.div>
-            );
-          })}
+        <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-(--border) bg-(--bg-elevated) p-6 text-center shadow-xl shadow-black/10 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-(--accent)">{activeService.title}</p>
+          <p className="mt-4 text-base leading-relaxed text-(--muted)">{activeService.desc}</p>
         </div>
       </div>
     </section>

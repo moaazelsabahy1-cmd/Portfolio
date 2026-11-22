@@ -2,7 +2,7 @@ import { hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Providers } from "../components/providers";
-import { LocaleAttributes } from "../components/locale-attributes";
+import MotionSystem from "../components/motion-system";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }) {
 
   return (
     <Providers locale={locale} messages={messages}>
-      <LocaleAttributes />
+      <MotionSystem />
       {children}
     </Providers>
   );

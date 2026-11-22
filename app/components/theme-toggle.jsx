@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "@teispace/next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -10,9 +10,11 @@ const themes = ["light", "dark"];
 export function ThemeToggle() {
   const t = useTranslations("theme");
   const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const active = mounted ? (theme ?? resolvedTheme ?? "dark") : "dark";
 
