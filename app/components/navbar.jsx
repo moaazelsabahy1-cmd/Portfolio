@@ -3,12 +3,14 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 export default function Navbar() {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState(null);
 
   const links = [
     { href: "/", key: "home" },
@@ -22,10 +24,10 @@ export default function Navbar() {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8"
+      className="navbar-header fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8"
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-(--border) bg-(--bg-elevated)/75 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur-xl sm:px-5">
-        <Link href="/" aria-label={t("logo")} className="whitespace-nowrap">
+      <nav className="navbar-shell mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+        <Link href="/" aria-label={t("logo")} className="navbar-brand whitespace-nowrap">
           <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <span className="navbar-signature">
               {t("logo")}
@@ -33,18 +35,32 @@ export default function Navbar() {
           </motion.span>
         </Link>
 
-        <ul className="hidden items-center gap-8 text-sm text-(--muted) md:flex">
+        <ul className="navbar-links hidden items-center gap-1 p-1 text-sm md:flex">
           {links.map((l, i) => (
-            <motion.li key={l.key}>
+            <motion.li
+              key={l.key}
+              className="navbar-link-item"
+              onHoverStart={() => setHoveredLink(l.key)}
+              onHoverEnd={() => setHoveredLink(null)}
+              onFocus={() => setHoveredLink(l.key)}
+              onBlur={() => setHoveredLink(null)}
+            >
               <motion.a
                 href={l.href}
-                className="relative transition-colors hover:text-(--text)"
+                className="navbar-link"
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * i + 0.2 }}
                 whileHover={{ y: -1 }}
               >
-                {t(l.key)}
+                {hoveredLink === l.key && (
+                  <motion.span
+                    layoutId="navbar-hover-pill"
+                    className="navbar-link-highlight"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="navbar-link-label">{t(l.key)}</span>
               </motion.a>
             </motion.li>
           ))}
@@ -54,11 +70,14 @@ export default function Navbar() {
           <ThemeToggle />
           <motion.a
             href="#contact"
-            className="rounded-full bg-linear-to-l from-(--accent) to-cyan-600 px-5 py-2 text-sm font-medium text-white shadow-md shadow-cyan-500/20"
-            whileHover={{ scale: 1.04 }}
+            className="navbar-cta"
+            whileHover={{ y: -2, scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
           >
             {t("cta")}
+            <motion.span aria-hidden="true" whileHover={{ x: 3, y: -3 }}>
+              <ArrowUpRight size={15} />
+            </motion.span>
           </motion.a>
         </div>
 
@@ -66,8 +85,10 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="flex flex-col gap-1.5 p-2"
+            className="navbar-menu-toggle flex flex-col gap-1.5 p-2"
             aria-label={t("menu")}
+            aria-expanded={open}
+            aria-controls="navbar-mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
             <span
@@ -86,24 +107,31 @@ export default function Navbar() {
       <motion.div
         initial={false}
         animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-(--border) bg-(--bg-elevated)/95 backdrop-blur-xl md:hidden"
+        id="navbar-mobile-menu"
+        aria-hidden={!open}
+        inert={!open}
+        className="navbar-mobile-panel mx-auto mt-2 max-w-6xl overflow-hidden md:hidden"
       >
         <ul className="flex flex-col gap-1 p-4">
-          {links.map((l) => (
-            <li key={l.key}>
+          {links.map((l, i) => (
+            <motion.li
+              key={l.key}
+              animate={{ opacity: open ? 1 : 0, y: open ? 0 : 8 }}
+              transition={{ duration: 0.22, delay: open ? i * 0.045 : 0 }}
+            >
               <a
                 href={l.href}
-                className="block rounded-lg px-3 py-2.5 text-(--muted) hover:bg-white/5 hover:text-(--text)"
+                className="navbar-mobile-link block rounded-lg px-3 py-2.5"
                 onClick={() => setOpen(false)}
               >
                 {t(l.key)}
               </a>
-            </li>
+            </motion.li>
           ))}
           <li className="pt-2">
             <a
               href="#contact"
-              className="block rounded-xl bg-linear-to-l from-(--accent) to-cyan-600 py-3 text-center text-sm font-medium text-white"
+              className="navbar-mobile-cta block rounded-xl py-3 text-center text-sm font-medium"
               onClick={() => setOpen(false)}
             >
               {t("cta")}

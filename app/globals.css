@@ -115,6 +115,53 @@ body {
   opacity: 0.75;
 }
 
+.navbar-shell {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--bg-elevated) 78%, transparent);
+  box-shadow: 0 14px 42px -28px color-mix(in oklab, var(--text) 62%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar-brand { display: inline-flex; align-items: center; }
+.navbar-links { border: 1px solid color-mix(in oklab, var(--border) 70%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--bg) 25%, transparent); }
+.navbar-link-item { position: relative; }
+.navbar-link { position: relative; display: inline-flex; min-height: 2.25rem; align-items: center; border-radius: 999px; padding: 0.5rem 0.85rem; color: var(--muted); transition: color 200ms ease; }
+.navbar-link:hover, .navbar-link:focus-visible { color: var(--text); }
+.navbar-link-highlight { position: absolute; inset: 0; z-index: 0; border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent); border-radius: inherit; background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.navbar-link-label { position: relative; z-index: 1; }
+
+.navbar-cta,
+.navbar-mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 62%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  padding: 0.65rem 1.1rem;
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 650;
+  box-shadow: 0 6px 22px -14px var(--accent);
+  transition: box-shadow 220ms ease, filter 220ms ease;
+}
+.navbar-cta:hover, .navbar-mobile-cta:hover { filter: saturate(1.12); box-shadow: 0 9px 26px -13px var(--accent); }
+.navbar-cta span { display: inline-flex; }
+.navbar-menu-toggle { align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 50%; background: color-mix(in oklab, var(--bg) 35%, transparent); }
+.navbar-mobile-panel { border: 1px solid var(--border); border-radius: 1.35rem; background: color-mix(in oklab, var(--bg-elevated) 94%, transparent); box-shadow: 0 18px 46px -30px color-mix(in oklab, var(--text) 65%, transparent); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.navbar-mobile-link { color: var(--muted); transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.navbar-mobile-link:hover, .navbar-mobile-link:focus-visible { transform: translateX(3px); background: color-mix(in oklab, var(--accent) 10%, transparent); color: var(--text); }
+.navbar-mobile-cta { width: 100%; }
+
+@media (max-width: 380px) {
+  .navbar-signature { font-size: 1.15rem; }
+  .navbar-shell { gap: 0.35rem; padding-inline: 0.7rem; }
+}
+
 .hero-blob-button {
   position: relative;
   z-index: 0;
