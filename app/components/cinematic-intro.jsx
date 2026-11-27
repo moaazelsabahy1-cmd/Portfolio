@@ -114,17 +114,17 @@ export default function CinematicIntro() {
   if (!visible) return null;
 
   return (
-    <div ref={overlayRef} className="cinematic-intro" role="presentation">
-      <div className="cinematic-intro__content">
-        <p className="cinematic-intro__eyebrow" dir="ltr">{name}</p>
-        <div className="cinematic-intro__name" aria-label={name} dir="ltr">
+    <div ref={overlayRef} className="cinematic-intro fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black text-center text-white" role="presentation">
+      <div className="cinematic-intro__content p-8">
+        <p className="cinematic-intro__eyebrow mb-6 text-[.68rem] font-semibold uppercase tracking-[.35em] text-white/50" dir="ltr">{name}</p>
+        <div className="cinematic-intro__name flex justify-center text-[clamp(2.75rem,10vw,9rem)] font-semibold leading-[.9] tracking-[-.08em] [unicode-bidi:isolate]" aria-label={name} dir="ltr">
           {letters.map((letter, index) => (
-            <span className="cinematic-intro__letter" key={`${letter}-${index}`}>{letter === " " ? "\u00a0" : letter}</span>
+            <span className="cinematic-intro__letter inline-block" key={`${letter}-${index}`}>{letter === " " ? "\u00a0" : letter}</span>
           ))}
         </div>
-        <p className="cinematic-intro__title">Creative Developer · Frontend Engineer</p>
-        <span className="cinematic-intro__line" />
-        <p className="cinematic-intro__hint">Scroll to enter</p>
+        <p className="cinematic-intro__title mt-7 text-[clamp(.85rem,1.4vw,1.1rem)] tracking-[.04em] text-white/65">Creative Developer · Frontend Engineer</p>
+        <span className="cinematic-intro__line mx-auto mt-8 block h-px w-[min(12rem,42vw)] bg-linear-to-r from-transparent via-(--accent) to-transparent" />
+        <p className="cinematic-intro__hint mt-10 text-[.68rem] uppercase tracking-[.25em] text-white/40">Scroll to enter</p>
       </div>
     </div>
   );
