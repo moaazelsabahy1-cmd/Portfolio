@@ -52,15 +52,7 @@ export default function CinematicIntro() {
     if (typeof window === "undefined") return undefined;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      const frame = window.requestAnimationFrame(() => {
-        gsap.set(overlayRef.current, { display: "none" });
-        setVisible(false);
-        revealHero();
-      });
-      return () => window.cancelAnimationFrame(frame);
-    }
+    if (reduced) return undefined;
 
     const enter = () => {
       if (enteredRef.current) return;

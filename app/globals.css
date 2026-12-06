@@ -238,110 +238,6 @@ body {
   overflow: hidden;
 }
 
-.cv-download-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 10rem;
-  height: 3rem;
-  overflow: visible;
-  border: 2px solid var(--text);
-  border-radius: 0.35rem;
-  background: transparent;
-  padding: 0 1rem;
-  color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.025em;
-  box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 18%, transparent);
-  transition: width 350ms ease, height 350ms ease, border-radius 350ms ease,
-    transform 350ms ease, background-color 250ms ease, color 250ms ease,
-    box-shadow 250ms ease;
-}
-
-.cv-download-button:hover {
-  transform: translateY(-2px);
-  background: var(--text);
-  color: var(--bg);
-  box-shadow: 0 14px 20px -15px color-mix(in oklab, var(--text) 55%, transparent);
-}
-
-.cv-download-button:active { transform: scale(0.97); }
-.cv-download-label {
-  position: relative;
-  transition: transform 350ms ease, opacity 250ms ease;
-}
-.cv-download-icon {
-  position: absolute;
-  left: 1.2rem;
-  opacity: 0;
-  transform: translate(-0.6rem, 0.5rem);
-  color: var(--accent);
-  transition: left 300ms ease, transform 300ms ease, opacity 250ms ease;
-}
-.cv-download-button:hover .cv-download-icon {
-  left: 1.6rem;
-  opacity: 1;
-  transform: translate(0, 0);
-}
-.cv-download-button:hover .cv-download-label { transform: translateX(0.55rem); }
-.cv-download-particles { position: absolute; inset: 50% auto auto 50%; pointer-events: none; }
-.cv-download-particle {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-2);
-  opacity: 0;
-}
-.cv-download-button:not(.is-animating):hover .cv-download-particle {
-  animation: cv-download-burst 850ms var(--particle-delay) ease-out infinite;
-}
-.cv-download-check {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  color: var(--accent);
-  opacity: 0;
-  transform: scale(0) rotate(-90deg);
-}
-
-.cv-download-button.is-animating,
-.cv-download-button.is-animating:hover {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text);
-  transform: rotate(90deg);
-  box-shadow: 0 0 0 2rem transparent;
-  animation: cv-download-final-button 350ms 1.65s cubic-bezier(.39, 2.01, .27, .75) forwards;
-}
-.cv-download-button.is-animating .cv-download-label { opacity: 0; transform: translateY(1rem); }
-.cv-download-button.is-animating .cv-download-icon {
-  left: 50%;
-  top: 50%;
-  opacity: 1;
-  transform: translate(-50%, -50%);
-  animation: cv-download-travel 1.2s 150ms ease-in-out infinite, cv-download-fade 200ms 1.45s forwards;
-}
-.cv-download-button.is-animating .cv-download-particle { animation: cv-download-burst 900ms 250ms ease-out both; }
-.cv-download-button.is-animating .cv-download-check { animation: cv-download-confirm 300ms 1.8s ease-out forwards; }
-
-@keyframes cv-download-travel {
-  0%, 100% { margin-top: -0.55rem; }
-  50% { margin-top: 0.55rem; }
-}
-@keyframes cv-download-burst {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
-  20% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(0.2); }
-}
-@keyframes cv-download-fade { to { opacity: 0; } }
-@keyframes cv-download-confirm { to { opacity: 1; transform: scale(1) rotate(-90deg); } }
-@keyframes cv-download-final-button { to { width: 2.5rem; height: 2.5rem; } }
-
 @media (max-width: 1023px) {
   .hero-section {
     min-height: 100svh;
@@ -376,9 +272,8 @@ body {
   .hero-mobile-stats strong { font-size: 1.05rem; line-height: 1; }
   .hero-mobile-stats small { grid-column: 1 / -1; margin-top: 0.28rem; color: var(--muted); font-size: 0.48rem; line-height: 1.2; }
   .hero-mobile-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1rem; }
-  .hero-mobile-actions .hero-blob-button, .hero-mobile-actions .cv-download-button { width: 100%; min-width: 0; box-sizing: border-box; }
-  .hero-mobile-actions .cv-download-button { grid-column: 1 / -1; }
-  .hero-mobile-actions .cv-download-button.is-animating, .hero-mobile-actions .cv-download-button.is-animating:hover { width: 3.25rem; justify-self: center; }
+  .hero-mobile-actions .hero-blob-button { width: 100%; min-width: 0; box-sizing: border-box; }
+  .hero-mobile-actions .hero-view-cv-button { grid-column: 1 / -1; }
   .hero-mobile-socials { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.3rem; margin-top: auto; margin-bottom: 0.55rem; padding-top: 0.7rem; }
   .hero-mobile-social-links { display: flex; flex: 0 0 auto; flex-direction: column; gap: 0.45rem; }
   .hero-mobile-socials .Btn { width: 1.45rem; height: 1.45rem; flex: 0 0 1.45rem; }

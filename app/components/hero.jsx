@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, Check, Download, Link } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Link } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -32,11 +32,11 @@ const fadeUp = {
   },
 };
 
-function HeroActionItems({ t, cvDownloadAnimating, setCvDownloadAnimating }) {
+function HeroActionItems({ t }) {
   return (
     <>
       <motion.a
-        href="#projects"
+        href="/projects"
         className="hero-blob-button"
         whileHover={{ y: -2, scale: 1.03 }}
         whileTap={{ scale: 0.98 }}
@@ -63,36 +63,26 @@ function HeroActionItems({ t, cvDownloadAnimating, setCvDownloadAnimating }) {
           </span>
         </span>
       </a>
-      <a
+      <motion.a
         href="/moaaz-cv.pdf"
-        download="Moaaz-Elsabahy-CV.pdf"
-        onClick={() => {
-          setCvDownloadAnimating(true);
-          window.setTimeout(() => setCvDownloadAnimating(false), 2400);
-        }}
-        className={`cv-download-button ${cvDownloadAnimating ? "is-animating" : ""}`}
-        aria-busy={cvDownloadAnimating}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hero-blob-button hero-view-cv-button"
+        whileHover={{ y: -2, scale: 1.03 }}
+        whileTap={{ scale: 0.98 }}
       >
-        <span className="cv-download-particles" aria-hidden="true">
-          {Array.from({ length: 24 }, (_, index) => {
-            const angle = (index / 24) * Math.PI * 2;
-            return (
-              <i
-                key={index}
-                className="cv-download-particle"
-                style={{
-                  "--particle-x": `${Math.round(Math.cos(angle) * 68)}px`,
-                  "--particle-y": `${Math.round(Math.sin(angle) * 68)}px`,
-                  "--particle-delay": `${index * 25}ms`,
-                }}
-              />
-            );
-          })}
+        <span className="hero-blob-button__content">
+          {t("ctaView")}
+          <ArrowUpRight size={16} />
         </span>
-        <Download className="cv-download-icon" size={17} aria-hidden="true" />
-        <span className="cv-download-label">{t("ctaDownload")}</span>
-        <Check className="cv-download-check" size={21} aria-hidden="true" />
-      </a>
+        <span className="hero-blob-button__inner" aria-hidden="true">
+          <span className="hero-blob-button__blobs">
+            {Array.from({ length: 4 }, (_, index) => (
+              <span key={index} className="hero-blob-button__blob" />
+            ))}
+          </span>
+        </span>
+      </motion.a>
     </>
   );
 }
@@ -102,7 +92,6 @@ export default function Hero() {
   const typingWords = t.raw("typingWords");
   const typingWordsKey = typingWords.join("\0");
   const [typedWord, setTypedWord] = useState(() => typingWords[0]?.slice(0, 1) ?? "");
-  const [cvDownloadAnimating, setCvDownloadAnimating] = useState(false);
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -306,8 +295,6 @@ export default function Hero() {
         <motion.div data-cinematic-hero-actions className="hero-actions hero-mobile-actions">
           <HeroActionItems
             t={t}
-            cvDownloadAnimating={cvDownloadAnimating}
-            setCvDownloadAnimating={setCvDownloadAnimating}
           />
         </motion.div>
 
@@ -373,8 +360,6 @@ export default function Hero() {
           >
             <HeroActionItems
               t={t}
-              cvDownloadAnimating={cvDownloadAnimating}
-              setCvDownloadAnimating={setCvDownloadAnimating}
             />
           </motion.div>
 
