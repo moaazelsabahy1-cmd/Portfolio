@@ -35,7 +35,7 @@ export default function Navbar() {
           </motion.span>
         </Link>
 
-        <ul className="navbar-links hidden items-center gap-1 p-1 text-sm md:flex">
+        <ul className="navbar-links hidden items-center gap-1 p-1 text-sm lg:flex">
           {links.map((l, i) => (
             <motion.li
               key={l.key}
@@ -66,7 +66,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
           <motion.a
             href="#contact"
@@ -81,7 +81,7 @@ export default function Navbar() {
           </motion.a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -110,7 +110,7 @@ export default function Navbar() {
         id="navbar-mobile-menu"
         aria-hidden={!open}
         inert={!open}
-        className="navbar-mobile-panel mx-auto mt-2 max-w-6xl overflow-hidden md:hidden"
+        className="navbar-mobile-panel mx-auto mt-2 max-w-6xl overflow-hidden lg:hidden"
       >
         <ul className="flex flex-col gap-1 p-4">
           {links.map((l, i) => (
